@@ -4,8 +4,8 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.8.1-brightgreen.svg)](https://github.com/Christopher-Sch-dev/netrunner/releases)
-[![Tests](https://img.shields.io/badge/tests-406%20passing-green.svg)](https://github.com/Christopher-Sch-dev/netrunner/actions)
-[![Coverage](https://img.shields.io/badge/coverage-84%25-yellow.svg)](https://github.com/Christopher-Sch-dev/netrunner/actions)
+[![Tests](https://img.shields.io/badge/tests-406%20passing-green.svg)](#quality-gates-local)
+[![Coverage](https://img.shields.io/badge/coverage-84%25-yellow.svg)](#quality-gates-local)
 [![Stars](https://img.shields.io/github/stars/Christopher-Sch-dev/netrunner?style=social)](https://github.com/Christopher-Sch-dev/netrunner)
 
 > ⭐ **If Netrunner saves you time, give it a star** — it helps other agents find it.
@@ -243,6 +243,20 @@ We'd love your help. Netrunner is ambitious — a universal motor for the agent 
 - **Method**: spec-first → Gherkin → TDD → mutation testing → e2e.
 - **Branches**: GitFlow (main → develop → feature/* / release/* / hotfix/*).
 - **Read `AGENTS.md`** for how agents contribute to this repo.
+
+### Quality gates (local)
+
+GitHub Actions is disabled on the maintainer's account (billing), so quality is
+enforced locally — and the numbers in the badge above are reproducible by anyone:
+
+```bash
+./scripts/ci-local.sh          # typecheck + lint + vitest   (~60 s, 406 tests)
+./scripts/ci-local.sh --full   # + Stryker mutation + act
+```
+
+The `pre-push` hook runs the fast gate and cancels the push if anything fails.
+The equivalent workflows are versioned in `scripts/ci-github/`, ready to be
+restored the day Actions is available again.
 
 ## License
 
